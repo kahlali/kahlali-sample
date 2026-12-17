@@ -1,0 +1,143 @@
+{
+  "_comment": "Kahlali SDK Samples 主題清單：首頁（app 內 assets＋字串資源）與 SAMPLES.md 都由這份產生（:app:genTopics）。改完跑 ./gradlew :app:updateSamplesMd；SAMPLES.md 與這份不一致時 build 中止。status：ready＝主題頁（左程式右結果）、locked＝只在整合版才有的主題（edition: full；社群版顯示鎖頭列，整合版建置時改成 legacy＝開儀表板）。kind（必填）＝這個主題靠什麼做到，首頁列與主題頁頂端顯示小標：standard＝標準 Android 就做得到（Kahlali 只示範寫法，小標「標準 Android」）、kahlali＝要 Kahlali 平台才有（小標「Kahlali 加值」）、mixed＝標準 API＋Kahlali 加值（兩個小標都顯示）。basis_standard／basis_lali（中英）＝主題頁頂端的說明：standard 只寫 basis_standard、kahlali 只寫 basis_lali、mixed 兩個都寫；只寫查得到的事實（引用哪個標準 API 做得到、哪個 Kahlali 介面才有），不要把標準 Android 本來就有的說成 Kahlali 才有。子主題可再寫 kind 蓋過（只限 mixed 主題底下，例：結束原因＝standard、拉回標記＝kahlali）。",
+  "sdk": 1,
+  "topics": [
+    {
+      "id": "self_heal", "icon": "heal", "status": "ready", "lamp": "stock",
+      "kind": "lali",
+      "basis_lali": {"en": "Needs Kahlali: when the managed app crashes or hangs (ANR), the platform launches it again, with no crash or ANR dialog (in lock mode whenever it ends unexpectedly). On standard Android an ordinary app (not set as Home) stays closed after a crash, and an ANR shows the system dialog. The exit records on this page come from a standard API (getHistoricalProcessExitReasons) that works on any Android 11 or later.", "zh-TW": "這頁需要 Kahlali：受管應用程式崩潰或卡住（ANR）時，平台把它重新開起來，不跳崩潰或 ANR 對話框（鎖定時，只要不是刻意停止都算）。標準 Android 上，普通的應用程式（沒有設成主畫面）崩潰後會維持關著，ANR 會跳系統對話框。這頁的結束紀錄來自標準 API（getHistoricalProcessExitReasons），Android 11 起都讀得到。"},
+      "title": { "en": "Self-healing", "zh-TW": "自我修復" },
+      "summary": { "en": "Crash or hang the app on purpose and watch Kahlali bring it back", "zh-TW": "故意讓應用程式崩潰或卡住，看 Kahlali 把它拉回來" },
+      "subtopics": [
+        { "id": "crash", "title": { "en": "Crash", "zh-TW": "崩潰" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/SelfHealCard.kt", "snippet": "crash",
+          "api": { "en": "Uncaught exception: the process ends (exit reason CRASH) and Kahlali launches the managed app again", "zh-TW": "未處理的例外：程序結束（結束原因 CRASH），Kahlali 把受管應用程式重新開起來" }, "minSdk": "-" },
+        { "id": "anr", "title": { "en": "Hang (ANR)", "zh-TW": "卡住（ANR）" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/SelfHealCard.kt", "snippet": "anr",
+          "api": { "en": "Main thread blocked for 20 s: a tap that gets no answer makes Android report an ANR, and Kahlali launches the managed app again", "zh-TW": "主執行緒卡 20 秒：點畫面沒有回應，Android 才判定 ANR，Kahlali 把受管應用程式重新開起來" }, "minSdk": "-" }
+      ]
+    },
+    {
+      "id": "camera_ai", "icon": "camera", "status": "ready", "lamp": "camera",
+      "kind": "standard",
+      "basis_standard": {"en": "Standard Android does all of this: Camera2 frames plus LiteRT inference also run on an ordinary phone. Kahlali adds no API here; this page only shows one way to write it.", "zh-TW": "這部分標準 Android 就做得到：Camera2 取畫面＋LiteRT 推論，一般手機也能跑。Kahlali 這裡沒有另外加 API，這頁只示範寫法。"},
+      "title": { "en": "Camera + AI detection", "zh-TW": "相機＋AI 偵測" },
+      "summary": { "en": "See the camera feed, box objects and count them", "zh-TW": "看相機畫面，框出物件並計數" },
+      "subtopics": [
+        { "id": "detect", "title": { "en": "Preview + detection", "zh-TW": "預覽＋偵測" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/ai/DetectActivity.kt", "snippet": "detect",
+          "api": { "en": "Camera2 (CameraManager) + LiteRT Interpreter", "zh-TW": "Camera2（CameraManager）＋LiteRT Interpreter" }, "minSdk": "-" },
+        { "id": "backend", "title": { "en": "Backend", "zh-TW": "選後端" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/ai/DetectActivity.kt", "snippet": "backend",
+          "api": { "en": "LiteRT GPU delegate / XNNPACK, measured pick + cache", "zh-TW": "LiteRT GPU delegate／XNNPACK：實測選後端＋快取" }, "minSdk": "-" }
+      ]
+    },
+    {
+      "id": "accel", "icon": "chip", "status": "ready", "lamp": "local",
+      "kind": "standard",
+      "basis_standard": {"en": "Standard Android does all of this: measuring each backend and caching the pick is app-side LiteRT logic (GPU delegate / XNNPACK). Kahlali adds no API here; this page only shows one way to write it.", "zh-TW": "這部分標準 Android 就做得到：每個後端實測再選、結果快取，都是應用程式自己用 LiteRT（GPU delegate／XNNPACK）寫的邏輯。Kahlali 這裡沒有另外加 API，這頁只示範寫法。"},
+      "title": { "en": "Choosing an accelerator", "zh-TW": "AI 加速器選擇" },
+      "summary": { "en": "Every accelerator is run and timed before one is chosen", "zh-TW": "每個加速器實際跑過、量過再選" },
+      "subtopics": [
+        { "id": "measure", "title": { "en": "Measure every backend", "zh-TW": "每個都量" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/ai/MeasuredBackendActivity.kt", "snippet": "measure",
+          "api": { "en": "LiteRT GPU delegate / XNNPACK: build, warm up, median of 3–10 runs, pick", "zh-TW": "LiteRT GPU delegate／XNNPACK：建起來、暖機、量 3–10 次取中位數再選" }, "minSdk": "-" },
+        { "id": "cache", "title": { "en": "Cached choice", "zh-TW": "用快取" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/ai/MeasuredBackendActivity.kt", "snippet": "cache",
+          "api": { "en": "Cached pick keyed on model, system build, GPU driver and app version", "zh-TW": "快取：模型、系統版本、GPU 驅動、應用程式版本都沒變才沿用" }, "minSdk": "-" }
+      ]
+    },
+    {
+      "id": "network", "icon": "wifi", "status": "ready", "lamp": "platform",
+      "kind": "mixed",
+      "basis_standard": {"en": "Standard Android: ConnectivityManager reads the current links, NetworkCallback reports changes, WifiManager.startScan() scans (needs location permission; throttled).", "zh-TW": "標準 Android 就做得到：ConnectivityManager 讀目前連線、NetworkCallback 收變化、WifiManager.startScan() 掃 Wi-Fi（要定位權限、有次數限制）。"},
+      "basis_lali": {"en": "Kahlali adds: the platform's own connection self-heal state (getRecoveryStatus / onRecoveryStateChanged), write calls (hotspot, mobile network) without a user prompt for allowlisted apps, and who manages the settings (container: the host, UNSUPPORTED + managed_by_host).", "zh-TW": "Kahlali 多做了：平台的連線自癒狀態（getRecoveryStatus／onRecoveryStateChanged）、允許清單內的應用程式不跳確認就能寫入（熱點、行動網路），以及設定由誰管（容器版由主機管，回 UNSUPPORTED＋managed_by_host）。"},
+      "title": { "en": "Network status & events", "zh-TW": "網路狀態與事件" },
+      "summary": { "en": "How the device is connected, with change notifications", "zh-TW": "目前怎麼連線，變化時即時通知" },
+      "subtopics": [
+        { "id": "status", "title": { "en": "Status", "zh-TW": "狀態" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/network/StatusActivity.kt", "snippet": "status",
+          "api": { "en": "ICelNetwork.getStatus() + getRecoveryStatus()", "zh-TW": "ICelNetwork.getStatus()（目前連線）＋getRecoveryStatus()（自癒狀態）" }, "minSdk": "1" },
+        { "id": "events", "title": { "en": "Events", "zh-TW": "事件" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/network/EventsActivity.kt", "snippet": "events",
+          "api": { "en": "ICelNetwork.registerCallback() / unregisterCallback()", "zh-TW": "ICelNetwork.registerCallback()／unregisterCallback()（記得取消註冊）" }, "minSdk": "1" },
+        { "id": "wifiscan", "title": { "en": "Wi-Fi scan", "zh-TW": "Wi-Fi 掃描" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/network/WifiScanActivity.kt", "snippet": "wifiscan",
+          "api": { "en": "ICelNetwork.startWifiScan() → ApplyResult; container: UNSUPPORTED + managed_by_host", "zh-TW": "ICelNetwork.startWifiScan() → ApplyResult；容器版回 UNSUPPORTED＋managed_by_host" }, "minSdk": "1" }
+      ]
+    },
+    {
+      "id": "location", "icon": "pin", "status": "ready", "lamp": "platform",
+      "kind": "mixed",
+      "basis_standard": {"en": "Standard Android: LocationManager gets a fix and hasProvider() tells which providers exist (the app needs location permission).", "zh-TW": "標準 Android 就做得到：LocationManager 取定位、hasProvider() 問有哪些定位來源（應用程式要有定位權限）。"},
+      "basis_lali": {"en": "Kahlali adds: the platform collects this state for you (master switch, satellites in use, age of the last fix), so the app does not read each one itself. Release images carry no Google services and AOSP has no network location, so hasNetworkProvider is false: where GNSS cannot be received (for example indoors) there is no position, so hide features that depend on network location.", "zh-TW": "Kahlali 多做了：平台先把這些狀態整理好（定位總開關、使用中衛星數、最近一次定位多久前），應用程式不用自己一項項讀。正式版不帶 Google 服務，AOSP 本身沒有網路定位，所以 hasNetworkProvider 是 false：收不到 GNSS 的地方（例如室內）無法定位，請把依賴網路定位的功能收起來。"},
+      "title": { "en": "Location", "zh-TW": "定位" },
+      "summary": { "en": "Ask for capabilities first, then get one fix", "zh-TW": "先問能力，再取一次定位" },
+      "subtopics": [
+        { "id": "caps", "title": { "en": "Capabilities", "zh-TW": "能力" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/location/CapabilitiesActivity.kt", "snippet": "caps",
+          "api": { "en": "ICelLocation.getCapabilities() + getState()", "zh-TW": "ICelLocation.getCapabilities()（有哪些定位）＋getState()（目前狀態）" }, "minSdk": "1" },
+        { "id": "fix", "title": { "en": "One fix", "zh-TW": "取一次定位" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/location/FixActivity.kt", "snippet": "fix",
+          "api": { "en": "ICelLocation.requestFix() → STATUS_*; result in onLocationStateChanged", "zh-TW": "ICelLocation.requestFix() → STATUS_*；結果走 onLocationStateChanged" }, "minSdk": "1" }
+      ]
+    },
+    {
+      "id": "exit_reasons", "icon": "restart", "status": "ready", "lamp": "local",
+      "kind": "mixed",
+      "basis_standard": {"en": "Standard Android: getHistoricalProcessExitReasons() (Android 11+, your own app, no permission) and saving progress to resume also work on an ordinary phone.", "zh-TW": "標準 Android 就做得到：getHistoricalProcessExitReasons()（Android 11 起，讀自己的、不需權限）和存檔接續，一般手機也能跑。"},
+      "basis_lali": {"en": "Kahlali adds: when a managed app crashes or hangs (in lock mode whenever it ends unexpectedly) the platform launches it again, with cel.restart_reason / cel.restart_count in the intent. Standard Android has no such extras, and an ordinary app (not set as Home) stays closed.", "zh-TW": "Kahlali 多做了：受管應用程式崩潰或卡住時（鎖定時，只要不是刻意停止都算），平台會自動重新啟動它，啟動 intent 帶 cel.restart_reason／cel.restart_count；標準 Android 沒有這兩個 extra，普通的應用程式（沒有設成主畫面）會維持關著。"},
+      "title": { "en": "App exit reasons", "zh-TW": "應用程式結束原因" },
+      "summary": { "en": "Read why the app last ended and resume after coming back", "zh-TW": "讀上次為什麼結束，回來後接續工作" },
+      "subtopics": [
+        { "id": "reasons", "title": { "en": "Exit reasons", "zh-TW": "結束原因" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/app/ExitReasonsActivity.kt", "snippet": "reasons",
+          "kind": "standard",
+          "api": { "en": "ActivityManager.getHistoricalProcessExitReasons()", "zh-TW": "ActivityManager.getHistoricalProcessExitReasons()（讀自己上次為什麼結束）" }, "minSdk": "-" },
+        { "id": "resume", "title": { "en": "Resume work", "zh-TW": "接續工作" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/app/ExitReasonsActivity.kt", "snippet": "resume",
+          "kind": "standard",
+          "api": { "en": "SharedPreferences commit per step on a background thread, restore on start", "zh-TW": "每一步在背景執行緒用 SharedPreferences commit 存檔，啟動時還原" }, "minSdk": "-" },
+        { "id": "relaunch", "title": { "en": "Relaunch extra", "zh-TW": "重新啟動標記" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/app/ExitReasonsActivity.kt", "snippet": "relaunch",
+          "kind": "lali",
+          "api": { "en": "Intent extras cel.restart_reason / cel.restart_count (added by the platform for managed apps)", "zh-TW": "Intent extra cel.restart_reason／cel.restart_count（平台重新啟動受管應用程式時帶上）" }, "minSdk": "-" }
+      ]
+    },
+    {
+      "id": "version", "icon": "check", "status": "ready", "lamp": "platform",
+      "kind": "lali",
+      "basis_lali": {"en": "Needs Kahlali: it checks the version, capabilities and reason codes of the Kahlali interfaces. The pattern is the usual Android one (check the version before calling, no exception when a feature is missing), but only the Kahlali platform returns these values.", "zh-TW": "這頁需要 Kahlali：查的是 Kahlali 介面的版本、能力與原因碼。檢查方式跟一般 Android 寫法一樣（先看版本再呼叫、做不到不丟例外），但這些值只有 Kahlali 平台回得出來。"},
+      "title": { "en": "Version & capability check", "zh-TW": "版本與能力檢查" },
+      "summary": { "en": "Features the platform lacks return UNSUPPORTED with a reason", "zh-TW": "平台沒有的功能回 UNSUPPORTED＋原因" },
+      "subtopics": [
+        { "id": "check", "title": { "en": "Three checks", "zh-TW": "三層檢查" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/compat/VersionActivity.kt", "snippet": "check",
+          "api": { "en": "getInterfaceVersion() → getCapabilities() → ApplyResult UNSUPPORTED + reason", "zh-TW": "getInterfaceVersion() → getCapabilities() → ApplyResult UNSUPPORTED＋原因" }, "minSdk": "1" }
+      ]
+    },
+    {
+      "id": "diag", "icon": "pulse", "status": "ready", "lamp": "local",
+      "kind": "lali",
+      "basis_lali": {"en": "Needs Kahlali: the diagnostics page shows Kahlali platform state (network, location, recovery and more). Embedding it is an ordinary View; on a plain phone it shows simulated data.", "zh-TW": "這頁需要 Kahlali：診斷頁顯示的是 Kahlali 平台的狀態（網路、定位、自癒等）。嵌進應用程式只是一般 View；在一般手機上顯示模擬資料。"},
+      "title": { "en": "Diagnostics page", "zh-TW": "診斷頁" },
+      "summary": { "en": "Embed the Kahlali diagnostics page in your own app with one line", "zh-TW": "一行把 Kahlali 診斷頁嵌進自己的應用程式" },
+      "subtopics": [
+        { "id": "embed", "title": { "en": "Embed as a view", "zh-TW": "嵌成 View" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/diag/EmbedActivity.kt", "snippet": "embed",
+          "api": { "en": "CelDiagView (diag module; read-only)", "zh-TW": "CelDiagView（diag 模組；只讀）" }, "minSdk": "1" },
+        { "id": "open", "title": { "en": "Open as a screen", "zh-TW": "開新畫面" },
+          "file": "app/src/main/java/com/coreedgelab/cel/sample/diag/EmbedActivity.kt", "snippet": "open",
+          "api": { "en": "CelDiag.open(context)", "zh-TW": "CelDiag.open(context)（開完整診斷頁）" }, "minSdk": "1" }
+      ]
+    },
+    {
+      "id": "io", "icon": "lock", "status": "locked", "lamp": "none", "edition": "full",
+      "kind": "lali",
+      "basis_lali": {"en": "Needs the Kahlali integrated version: GPIO / UART / I2C by logical name with per-app grants. The Android SDK has no public API for apps to reach board GPIO / UART / I2C.", "zh-TW": "需要 Kahlali 整合版：GPIO／UART／I2C 用邏輯名稱存取、逐個應用程式授權。標準 Android SDK 沒有讓應用程式存取板上 GPIO／UART／I2C 的公開 API。"},
+      "title": { "en": "I/O & peripherals", "zh-TW": "IO／周邊" },
+      "summary": { "en": "Integrated version only (partnership)", "zh-TW": "整合版才有（合作方案）" },
+      "subtopics": []
+    }
+  ]
+}

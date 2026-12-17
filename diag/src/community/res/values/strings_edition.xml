@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- community flavor: NNAPI note without vendor-specific accelerator names (full version in src/full/res). -->
+<resources>
+    <string name="celdiag_n_nnapi_is_deprecated_since_android">"\n(NNAPI is deprecated since Android 15; shown for reference only. nnapi-reference alone = no accelerator. vendor accelerators need their own delegate)"</string>
+</resources>

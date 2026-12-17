@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<resources>
+    <string name="sample_accel_remeasure">重新量測</string>
+    <string name="sample_accel_use_cache">用快取</string>
+    <string name="sample_accel_clear_cache">清除快取</string>
+    <string name="sample_accel_cache_cleared">已清除快取：下次啟動會重新量測</string>
+    <string name="sample_accel_status_measured">選 %1$s・剛量完（耗時 %2$d ms）</string>
+    <string name="sample_accel_status_cached">選 %1$s・讀快取（耗時 %2$d ms）</string>
+    <string name="sample_accel_env">GPU：%1$s・CPU 核心：%2$d</string>
+    <string name="sample_accel_col_backend">後端</string>
+    <string name="sample_accel_col_result">結果</string>
+    <string name="sample_accel_col_median">中位數／次數</string>
+    <string name="sample_accel_col_note">說明</string>
+    <string name="sample_accel_state_used">選用</string>
+    <string name="sample_accel_state_slower">較慢</string>
+    <string name="sample_accel_state_close">差距在 10% 內</string>
+    <string name="sample_accel_state_failed">不能用</string>
+    <string name="sample_accel_state_not_tried">未嘗試</string>
+    <string name="sample_accel_state_absent">沒有</string>
+    <string name="sample_accel_chosen_detail">使用中：%1$s・初始化 %2$.1f ms・第一次推論 %3$.1f ms</string>
+
+    <string name="sample_exit_work_title">被重啟也能接續的工作</string>
+    <string name="sample_exit_step">第 %1$d／%2$d 步</string>
+    <string name="sample_exit_start">開始工作</string>
+    <string name="sample_exit_pause">暫停</string>
+    <string name="sample_exit_kill">結束程序</string>
+    <string name="sample_exit_kill_confirm">應用程式的程序會立刻被結束（跟被系統殺掉一樣）。回來後看結束原因並接續工作。</string>
+    <string name="sample_exit_work_hint">先開始工作，再讓應用程式當掉或結束程序；回來後從存檔那一步接著做。</string>
+    <string name="sample_exit_resumed">從第 %1$d 步接續（存於 %2$s）</string>
+    <string name="sample_exit_saved">停在第 %1$d 步（存於 %2$s）</string>
+    <string name="sample_exit_history_title">這個應用程式為什麼結束（新到舊）</string>
+    <string name="sample_exit_launch_title">這次是怎麼開起來的</string>
+    <string name="sample_exit_launch_extra">平台拉起這個應用程式：cel.restart_reason=%1$s、cel.restart_count=%2$d</string>
+    <string name="sample_exit_launch_extra_home">平台在 %3$s 拉起這個應用程式：cel.restart_reason=%1$s、cel.restart_count=%2$d（啟動 intent 送到首頁，這頁是從首頁點進來的）</string>
+    <string name="sample_exit_launch_none">應用程式上次啟動（%1$s）沒有 cel.restart_reason：手動開啟，或在這個平台上不是受管應用程式（一般 Android 不會帶）</string>
+    <string name="sample_exit_process_up">開這頁時，本程序已執行 %1$d 秒</string>
+
+    <string name="sample_diag_open_body">診斷頁開成獨立畫面。在自己應用程式的設定選單加一項，一行就好。</string>
+    <string name="sample_diag_open_button">開啟診斷頁</string>
+</resources>

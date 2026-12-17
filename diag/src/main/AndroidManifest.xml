@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 必要：少了它 bindService() 會靜默回 false（Android 11+ 套件可見性）。會合併進使用這個 library 的 app。 -->
+    <queries>
+        <package android:name="com.coreedgelab.celshell" />
+    </queries>
+    <application>
+        <activity
+            android:name="com.coreedgelab.cel.diag.CelDiagActivity"
+            android:exported="false"
+            android:label="@string/cel_diag_title"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+    </application>
+</manifest>

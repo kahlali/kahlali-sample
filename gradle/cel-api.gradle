@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// Copyright (C) 2026 Hsin-Hsien Lee
+//
+// Where the Kahlali customer API stubs come from. After `apply from` this file, the module has ICelNetwork / ICelLocation / ICelDevice / ICelHealth.
+//
+//   1. libs/cel-api-stubs.jar exists (the one the Kahlali SDK ships) -> use it (implementation, not compileOnly).
+//   2. Otherwise -> run the Android SDK build-tools aidl over the FROZEN API in this repo (aidl_api/<module>/<version>/)
+//      to generate the same Java (with VERSION / HASH, the same contract as the stub jar). Frozen versions are only
+//      added, never changed, so the output matches the jar.
+//
+// Upgrading: when a new version is frozen, bump its number in CEL_API below.
+// Your own app does not need this file: put the SDK's cel-api-stubs.jar in libs/ instead.
+
+def CEL_API = [ 'cel-net': 1, 'cel-location': 1, 'cel-device': 1, 'cel-health': 1 ]
+def stubJar = file('libs/cel-api-stubs.jar')
+def aidlApi = new File(buildscript.sourceFile.parentFile, "../api/aidl_api").canonicalFile
+def genDir = layout.buildDirectory.dir('generated/cel-api/java')
+
+if (stubJar.exists()) {
+    // Library modules use `api`, so apps that use the library also see ICelXxx.
+    def conf = plugins.hasPlugin('com.android.library') ? 'api' : 'implementation'
+    dependencies { add(conf, files(stubJar)) }
+} else {
+    if (!aidlApi.isDirectory()) {
+        throw new GradleException("Kahlali API not found: put cel-api-stubs.jar at ${stubJar} (shipped with the Kahlali SDK), " +
+                "or provide the frozen AIDL (needs ${aidlApi})")
+    }
+    def sdkDir = androidComponents.sdkComponents.sdkDirectory
+    def gen = tasks.register('generateCelApi') {
+        inputs.dir(aidlApi)
+        inputs.property('modules', CEL_API.collect { k, v -> "${k}@${v}" }.join(','))
+        outputs.dir(genDir)
+        doLast {
+            def out = genDir.get().asFile
+            project.delete(out)
+            out.mkdirs()
+            def bt = android.buildToolsVersion
+            def aidl = new File(sdkDir.get().asFile, "build-tools/${bt}/aidl")
+            if (!aidl.canExecute()) throw new GradleException("aidl not found: ${aidl} (install build-tools ${bt})")
+            CEL_API.each { mod, ver ->
+                def dir = new File(aidlApi, "${mod}/${ver}")
+                def hash = new File(dir, '.hash').text.trim()
+                def srcs = project.fileTree(dir) { include '**/*.aidl' }.files.collect { it.path }.sort()
+                def cmd = [aidl.path, '--lang=java', '--structured', "--version=${ver}", "--hash=${hash}",
+                           '--min_sdk_version=33', "-I${dir}", '-o', out.path] + srcs
+                def p = cmd.execute()
+                def err = new StringBuilder()
+                p.consumeProcessErrorStream(err)
+                if (p.waitFor() != 0) throw new GradleException("aidl ${mod} v${ver} failed:\n${err}")
+            }
+        }
+    }
+    android.sourceSets.main.java.srcDirs += genDir.get().asFile
+    tasks.named('preBuild') { dependsOn gen }
+
+    // A standalone stub jar as well (for a .NET binding or other toolchains that do not use Gradle):
+    //   ./gradlew :<module>:celApiStubsJar  ->  build/cel-api/cel-api-stubs.jar
+    def compileStubs = tasks.register('compileCelApiStubs', JavaCompile) {
+        dependsOn gen
+        source = fileTree(genDir)
+        classpath = files(sdkDir.map { new File(it.asFile, "platforms/android-36/android.jar") })
+        destinationDirectory = layout.buildDirectory.dir('cel-api/classes')
+        sourceCompatibility = '11'
+        targetCompatibility = '11'
+        options.encoding = 'UTF-8'
+    }
+    tasks.register('celApiStubsJar', Jar) {
+        from compileStubs
+        archiveFileName = 'cel-api-stubs.jar'
+        destinationDirectory = layout.buildDirectory.dir('cel-api')
+    }
+}

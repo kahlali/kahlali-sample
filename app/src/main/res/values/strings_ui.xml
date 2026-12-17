@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- UI 字串：預設英文；繁中在 values-zh-rTW。由 tr(zh, en) 轉成資源（Launch A X-10） -->
+<resources>
+    <!-- app 名稱（啟動器、設定 › 應用程式、首頁標題）；映像內建版用同一個名稱 -->
+    <string name="sample_app_name">Kahlali SDK Samples</string>
+    <string name="sample_camera_ai_object_detection">Camera + AI object detection</string>
+    <string name="sample_confidence_threshold_long_press_to_chang">Confidence threshold %1$s (long-press to change)</string>
+    <string name="sample_camera_permission_required_allow_it_when">Camera permission required (allow it when the app reopens)</string>
+    <string name="sample_no_camera_nlali_board_connect_a">No camera.\nKahlali board: connect a USB UVC camera; the external camera HAL exposes it via Camera2.</string>
+    <string name="sample_ai_backend_still_available_see_below">AI backend still available: see below</string>
+    <string name="sample_confidence_threshold_demo_mode_long_pres">Confidence threshold %1$s (demo mode; long-press to change)</string>
+    <string name="sample_auto">auto</string>
+    <string name="sample_loading_model_preferred">Loading model… (preferred: %1$s)</string>
+    <string name="sample_ai_unavailable">AI unavailable: %1$s</string>
+    <string name="sample_preferred_backend_tap_to_change_confiden">"Preferred backend: %1$s (tap to change)   Confidence %2$s (long-press to change)"</string>
+    <string name="sample_nmodel_efficientdet_lite0_coco_apache_2">"\nModel: EfficientDet-Lite0 (COCO, Apache-2.0)"</string>
+    <string name="sample_external_uvc">external, UVC</string>
+    <string name="sample_front">front</string>
+    <string name="sample_back">back</string>
+    <string name="sample_camera_640_480">Camera %1$s (%2$s) 640×480</string>
+    <string name="sample_camera_disconnected_unplugged">Camera disconnected (unplugged?)</string>
+    <string name="sample_camera_disabled_by_admin">The administrator has turned off the camera</string>
+    <string name="sample_camera_disabled_hint">Ask the administrator to allow the camera again, or use simulation for now</string>
+    <string name="sample_camera_in_use">The camera is being used by another program. Close it, then try again</string>
+    <string name="sample_camera_cannot_start">The camera could not start. Check that it is connected, then try again</string>
+    <string name="sample_inference_failed_tap_to_switch_backend">Inference failed: %1$s (tap to switch backend)</string>
+    <string name="sample_starting_camera">Starting camera…</string>
+    <string name="sample_ai_backend">AI backend: %1$s</string>
+    <string name="sample_wrap">↩ Wrap</string>
+    <string name="sample_scroll">↔ Scroll</string>
+    <string name="sample_no_sample_for_this_language">(no sample for this language)</string>
+    <string name="sample_extracted_from_the_sample_sources_at">Extracted from the sample sources at build time (file name on the first line)</string>
+    <string name="sample_sym_2">%1$s: %2$s</string>
+    <string name="sample_failed">%1$s: failed (%2$s: %3$s)</string>
+    <string name="sample_all_backends_failed">All backends failed: %1$s</string>
+    <string name="sample_no_devices">no devices</string>
+    <string name="sample_no_nnapi_accelerator">no NNAPI accelerator (%1$s)</string>
+    <string name="sample_software_gpu_skipped_to_keep_the">software GPU (%1$s), skipped to keep the UI responsive</string>
+    <string name="sample_slow_gpu_skipped_cpu_is_faster">GPU (%1$s) is slower than the CPU for inference: using the CPU</string>
+    <string name="sample_force_simulation">Force simulation</string>
+    <string name="sample_diagnostics">Kahlali diagnostics</string>
+    <string name="sample_object_detection_model_efficientdet_lite">Object detection model EfficientDet-Lite0 (Apache-2.0), COCO labels</string>
+    <string name="sample_simulation_forced_every_card_uses_simula">Simulation forced: every card uses simulated data</string>
+    <string name="sample_connected_to_platform_services">Connected to Kahlali platform services (version %1$s); anything this board lacks is shown as \"Simulated\"</string>
+    <string name="sample_services_not_found_running_in">Kahlali services not found, running in simulation mode (regular phone). Values are fake and only demonstrate the flow.</string>
+    <string name="sample_network">Network</string>
+    <string name="sample_loading">Loading…</string>
+    <string name="sample_icelnetwork_is_a_binder_service_call">// ICelNetwork is a binder service: call it from C through the Java/Kotlin layer.</string>
+    <string name="sample_sym_3">", "</string>
+    <string name="sample_4">%1$s (%2$s/4)</string>
+    <string name="sample_scan_results">"Scan results: "</string>
+    <string name="sample_none">(none)</string>
+    <string name="sample_scan_wi_fi">Scan Wi-Fi</string>
+    <string name="sample_show_code">Show code</string>
+    <string name="sample_ncapabilities">"\nCapabilities: "</string>
+    <string name="sample_ethernet">Ethernet</string>
+    <string name="sample_cellular">Cellular</string>
+    <string name="sample_hotspot">Hotspot</string>
+    <string name="sample_sym_4">" / "</string>
+    <string name="sample_interface_v">"   interface v"</string>
+    <string name="sample_read_failed">Read failed: %1$s</string>
+    <string name="sample_scan">"Scan: "</string>
+    <string name="sample_scan_failed">Scan failed: %1$s</string>
+    <string name="sample_location">Location</string>
+    <string name="sample_request_a_fix_requestfix">Request a fix (requestFix)</string>
+    <string name="sample_submitted_the_state_updates_once_a">Submitted: the state updates once a fix arrives (the platform rate-limits requests)</string>
+    <string name="sample_done">Done</string>
+    <string name="sample_not_authorized">Not authorized</string>
+    <string name="sample_not_supported_on_this_device">Not supported on this device</string>
+    <string name="sample_failed_2">Failed: %1$s</string>
+    <string name="sample_self_healing">Self-healing</string>
+    <string name="sample_crash_now">Crash now</string>
+    <string name="sample_the_app_will_crash_immediately">The app will crash immediately.</string>
+    <string name="sample_hang_anr">Hang (ANR)</string>
+    <string name="sample_the_main_thread_will_block_for">The main thread will block for 20 s; touching the screen during that time triggers an ANR.</string>
+    <string name="sample_recent_exit_records_this_app_standard">Recent exit records (this app, standard API)</string>
+    <string name="sample_stock_android">Stock Android</string>
+    <string name="sample_celshell_restarts_the_managed_app_after">Kahlali restarts the managed app after a crash or ANR; the device-wide kill log is in Console › Tools › App kill log</string>
+    <string name="sample_no_platform_on_this_device">No Kahlali on this device: a crash is not restarted automatically and an ANR shows the system dialog</string>
+    <string name="sample_no_records_yet">(no records yet)</string>
+    <string name="sample_booted_at_app_started_at">Kernel up since %1$s (in the container edition, the host\'s kernel); app started at %2$s</string>
+    <string name="sample_crash">crash</string>
+    <string name="sample_native_crash">native crash</string>
+    <string name="sample_killed_by_signal">killed by signal</string>
+    <string name="sample_low_memory">low memory</string>
+    <string name="sample_stopped_by_user_system">stopped by user/system</string>
+    <string name="sample_exited_itself">exited itself</string>
+    <string name="sample_app_updated">app updated</string>
+    <string name="sample_permission_changed">permission changed</string>
+    <string name="sample_other">other</string>
+    <string name="sample_are_you_sure">Are you sure?</string>
+    <string name="sample_run">Run</string>
+    <string name="sample_cancel">Cancel</string>
+    <string name="sample_intentional_crash_self_healing_demo">Kahlali SDK Samples: intentional crash (self-healing demo)</string>
+    <string name="sample_backend_gpu">GPU</string>
+    <string name="sample_backend_cpu">CPU (XNNPACK)</string>
+    <string name="sample_backend_nnapi">NNAPI (deprecated)</string>
+    <string name="sample_denied_status">This is a Kahlali device, but this app is not allowed to call this API yet.</string>
+    <string name="sample_denied_body">Not authorized. Ask the device administrator to add this app (%1$s) to the API allowlist in the Kahlali console (Apps › App permissions › API allowlist), or to make it the managed app. This card updates by itself once the app is allowed.</string>
+    <string name="sample_accel_short_soft_gpu">SW GPU, skipped</string>
+    <string name="sample_accel_short_slow_gpu">GPU slower than CPU, skipped</string>
+    <string name="sample_accel_short_no_nnapi">No NNAPI accelerator</string>
+    <string name="sample_accel_short_failed">Failed to start</string>
+    <string name="sample_accel_short_cached_failed">Unavailable last time</string>
+    <string name="sample_accel_cached_failed_detail">unavailable in the cached measurement (tap the preview back to Auto to re-measure)</string>
+    <string name="sample_list_sep">", "</string>
+    <string name="sample_measure_decision">%1$s → using %2$s</string>
+    <string name="sample_measure_cached">%1$s → using %2$s (measured %3$s; tap the preview back to Auto to re-measure)</string>
+    <string name="sample_measure_used_detail">fastest: measured median %1$.1f ms after warm-up</string>
+    <string name="sample_measure_slower_detail">works, but slower: measured median %1$.1f ms vs %2$s %3$.1f ms</string>
+    <string name="sample_measure_decision_tolerance">%1$s → using %2$s (%3$s is faster by less than 10%%; accelerator preferred to save CPU)</string>
+    <string name="sample_measure_used_tolerance_detail">measured median %1$.1f ms after warm-up; %2$s (%3$.1f ms) is faster by less than 10%%, so the accelerator is used to save CPU</string>
+    <string name="sample_measure_close_detail">works and is slightly faster: measured median %1$.1f ms vs %2$s %3$.1f ms (less than 10%%; accelerator preferred to save CPU)</string>
+    <string name="sample_accel_short_early_stop">1st run %1$s, skipped</string>
+    <string name="sample_accel_short_early_stop_init">Init %1$s, skipped</string>
+    <string name="sample_early_stop_limit">%1$s first inference took %2$s, over the %3$s limit → skipped, not measured further</string>
+    <string name="sample_early_stop_limit_init">%1$s init alone took %2$s, over the %3$s limit → skipped (first inference not run)</string>
+    <string name="sample_early_stop_factor">%1$s first inference took %2$s, over 10× the fastest so far (%3$s %4$s) → skipped</string>
+    <string name="sample_early_stop_cached">%1$s (last measurement; tap the preview back to Auto to re-measure)</string>
+    <string name="sample_summary_stopped">%1$s first run %2$s (skipped)</string>
+    <string name="sample_summary_stopped_init">%1$s init %2$s (skipped)</string>
+    <string name="sample_help_for">Help: %1$s</string>
+    <string name="sample_torch">Torch</string>
+    <string name="sample_torch_help">Turns on the camera\'s flash LED as a light. While the preview is running it is switched through the camera request (FLASH_MODE_TORCH), so light and preview work together; otherwise CameraManager.setTorchMode is used. It always turns off when you leave this screen. Hidden on devices without a flash.</string>
+    <string name="sample_buzz_on_detection">Vibrate on detection</string>
+    <string name="sample_buzz_on_detection_help">Vibrates once when one of the chosen object classes is detected (above the confidence threshold). After a vibration it waits for the cooldown before vibrating again. Hidden on devices without a vibrator.</string>
+    <string name="sample_buzz_classes">Classes</string>
+    <string name="sample_buzz_classes_help">COCO class names, separated by commas, e.g. person, car, dog. Not case-sensitive. Default: person.</string>
+    <string name="sample_buzz_cooldown_s">Cooldown (s)</string>
+    <string name="sample_buzz_cooldown_help">Minimum seconds between two vibrations, so a person standing in view does not keep it buzzing. Default: 3.</string>
+    <!-- AI 後端選擇的紀錄（logcat 與診斷頁「logcat 摘要」都顯示）：一律英文、不翻（Detector 用 logText 讀；e2e-1130 B120） -->
+    <string name="sample_log_failed_next" translatable="false">AI backend %1$s failed, trying the next one: %2$s</string>
+    <string name="sample_log_used_trail" translatable="false">AI backend: %1$s (warm-up %2$s ms); fallback trail: %3$s</string>
+    <string name="sample_log_cached" translatable="false">AI backend: %1$s (cached: %2$s → %3$s; measured %4$s; warm-up %5$s ms; took %6$d ms)</string>
+    <string name="sample_log_cache_rebuild" translatable="false">Cached AI backend (%1$s) could not be built this time; clearing the cache and measuring again: %2$s</string>
+    <string name="sample_log_build_failed" translatable="false">AI backend %1$s could not be built: %2$s</string>
+    <string name="sample_log_measure_failed" translatable="false">AI backend %1$s failed while measuring: %2$s</string>
+    <string name="sample_log_measured" translatable="false">AI backend %1$s: init %2$s ms, warm-up %3$s ms, median %5$s ms (runs: %4$d)</string>
+    <string name="sample_log_tolerance" translatable="false">; %1$s is faster by less than 10%%, accelerator preferred to save CPU</string>
+    <string name="sample_log_chosen" translatable="false">AI backend: %1$s (measured: %2$s → %3$s%4$s; choosing took %5$d ms)</string>
+    <string name="sample_log_phase_init" translatable="false">init %1$s (first inference not run)</string>
+    <string name="sample_log_phase_first" translatable="false">first inference %1$s (init %2$s counted separately)</string>
+    <string name="sample_log_over_limit" translatable="false">over the %1$s limit</string>
+    <string name="sample_log_over_factor" translatable="false">over 10× the fastest so far (%1$s %2$s)</string>
+    <string name="sample_log_stopped" translatable="false">AI backend %1$s: %2$s %3$s → skipped</string>
+</resources>

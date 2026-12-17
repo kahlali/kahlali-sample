@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = "kahlali-sample"
+include ':app'     // 示範 app（儀表板）
+include ':diag'    // 可嵌入的「Kahlali 診斷頁」＋客戶端連線／模擬層（app 也用它）

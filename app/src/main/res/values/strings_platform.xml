@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- 主題頁「網路狀態與事件」「定位」「版本與能力檢查」（network/、location/、compat/）的字串 -->
+<resources>
+    <string name="pf_source_real">● Real: answered by the platform service on this device</string>
+    <string name="pf_source_sim">○ Simulated: %1$s (same interface, values are made up)</string>
+    <string name="pf_denied_title">Not authorized (this app is not on the API allowlist)</string>
+    <string name="pf_read_failed">Read failed: %1$s</string>
+    <string name="pf_unsupported">UNSUPPORTED: not available here (not an error; see detail)</string>
+    <string name="pf_failed">Failed: see detail</string>
+    <string name="pf_apply_result">Write result (ApplyResult)</string>
+
+    <string name="pf_net_links">Connections (getStatus)</string>
+    <string name="pf_net_recovery">Self-healing (getRecoveryStatus)</string>
+    <string name="pf_net_default_route">Default route: %1$s</string>
+    <string name="pf_net_reboots">reboots %1$d/%2$d</string>
+    <string name="pf_net_status_hint">Snapshot refreshed every 5 s. For change notifications use the Events sub-topic (registerCallback).</string>
+    <string name="pf_net_events_callback">Callback</string>
+    <string name="pf_net_events_registered">Registered: events arrive below</string>
+    <string name="pf_net_events_unregistered">Not registered: no events</string>
+    <string name="pf_net_events_register">Register again</string>
+    <string name="pf_net_events_unregister">Unregister</string>
+    <string name="pf_net_events_log">Events (newest first)</string>
+    <string name="pf_net_events_empty">Waiting for the first event…</string>
+    <string name="pf_net_events_hint">Registering sends one onStatus with the current state. Further events come when a connection changes (cable, Wi-Fi, cellular). Register in onResume, unregister in onPause.</string>
+    <string name="pf_wifi_scan">Start Wi-Fi scan</string>
+    <string name="pf_wifi_not_yet">Tap the button to call startWifiScan()</string>
+    <string name="pf_wifi_pending">Accepted: results arrive in onWifiScanResults</string>
+    <string name="pf_wifi_host">Networking is managed by the host (container edition): change it on the host, not in Android</string>
+    <string name="pf_wifi_results">Scan results (onWifiScanResults)</string>
+    <string name="pf_wifi_results_wait">No results yet</string>
+    <string name="pf_wifi_no_callback">Not accepted, so no results will arrive (see the write result above)</string>
+    <string name="pf_wifi_none">No networks found</string>
+
+    <string name="pf_loc_caps">Capabilities (getCapabilities)</string>
+    <string name="pf_loc_state">State (getState)</string>
+    <string name="pf_loc_fused">Fused location</string>
+    <string name="pf_loc_network">Network location (Wi-Fi / cell)</string>
+    <string name="pf_loc_source">source %1$s</string>
+    <string name="pf_loc_master_ctl">Platform can switch location on/off</string>
+    <string name="pf_loc_indoor_hidden">No network location on this device: where GNSS cannot be received (for example indoors) there is no position. Hide features that depend on it instead of letting them fail silently.</string>
+    <string name="pf_loc_master">Location master switch</string>
+    <string name="pf_loc_sats">Satellites used / visible</string>
+    <string name="pf_loc_last_fix">Last fix</string>
+    <string name="pf_loc_never">never</string>
+    <string name="pf_loc_ago">%1$d s ago (%2$s)</string>
+    <string name="pf_loc_no_coords">This interface never returns coordinates: read them with the standard LocationManager (your app needs its own location permission).</string>
+    <string name="pf_loc_request_fix">Request one fix</string>
+    <string name="pf_loc_fix_status">requestFix() result</string>
+    <string name="pf_loc_fix_not_yet">Tap the button to call requestFix()</string>
+    <string name="pf_loc_fix_pending">PENDING: sent, the outcome arrives in onLocationStateChanged</string>
+    <string name="pf_loc_fix_applied">APPLIED: done</string>
+    <string name="pf_loc_fix_log">State updates (onLocationStateChanged)</string>
+    <string name="pf_loc_fix_line">Last fix %1$s · satellites %2$s</string>
+
+    <string name="pf_ver_step1">Platform interface version (getInterfaceVersion)</string>
+    <string name="pf_ver_step2">Capabilities (getCapabilities): show only what exists</string>
+    <string name="pf_ver_step3">Write call result: UNSUPPORTED + reason</string>
+    <string name="pf_ver_run">Check again</string>
+    <string name="pf_ver_pair">platform v%1$d · app built with v%2$d</string>
+    <string name="pf_ver_ok">The platform is at least as new as this app: every method this app knows is safe to call.</string>
+    <string name="pf_ver_older">The platform implements v%1$d: do not call methods added after it (they are not there).</string>
+    <string name="pf_ver_eth">Ethernet</string>
+    <string name="pf_ver_cell">Cellular</string>
+    <string name="pf_ver_ap">Hotspot</string>
+    <string name="pf_ver_tether">Tethering</string>
+    <string name="pf_ver_show">show</string>
+    <string name="pf_ver_hide">hide</string>
+    <string name="pf_ver_reason">reason code: %1$s</string>
+    <string name="pf_ver_unsupported_ok">The feature is not available here. Show the reason; do not retry and do not treat it as a crash.</string>
+</resources>

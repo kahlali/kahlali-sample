@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- community flavor: NNAPI note without vendor-specific accelerator names (full version in src/full/res). -->
+<resources>
+    <string name="celdiag_n_nnapi_is_deprecated_since_android">"\n（NNAPI 自 Android 15 起已棄用，僅供參考；只有 nnapi-reference＝沒有加速器。廠商加速器要用各自的 delegate）"</string>
+</resources>

@@ -1,0 +1,28 @@
+Kahlali SDK Samples
+Copyright (C) 2026 Hsin-Hsien Lee
+Licensed under Apache-2.0 OR MIT (see LICENSE-APACHE, LICENSE-MIT).
+
+Files in this repository that carry no license header of their own (for example
+the AIDL interface files under api/, which are frozen and cannot be edited) are
+Copyright (C) 2026 Hsin-Hsien Lee and licensed as above.
+
+This product uses the following third-party components. Items 1 and 2 are not
+stored in this repository; they are fetched at build time. Item 3 is included.
+
+1. EfficientDet-Lite0 object detection model (TFLite)
+   Source:   https://huggingface.co/litert-community/efficientdet
+             (TFLite deployment of TensorFlow Hub tensorflow/efficientdet/lite0/detection/1)
+   Revision: 360eea05e7de8f0d0f5602b548b5bbee6f7b65c7
+   SHA-256:  33a3b622c7cac0762f96089353cd61495f3e993968d133af7871bfc2d5396704
+   License:  Apache License 2.0
+   Trained on the COCO 2017 dataset (annotations CC BY 4.0, https://cocodataset.org/).
+   app/src/main/assets/coco_labels.txt lists the COCO category names.
+
+2. LiteRT (formerly TensorFlow Lite) runtime and GPU delegate
+   Maven:    com.google.ai.edge.litert:litert / litert-gpu / litert-gpu-api 1.4.2
+   License:  Apache License 2.0
+
+3. Gradle wrapper (gradlew, gradle/wrapper/gradle-wrapper.jar)
+   Copyright the original authors (Gradle, https://gradle.org/)
+   License:  Apache License 2.0 (LICENSE-APACHE)
+

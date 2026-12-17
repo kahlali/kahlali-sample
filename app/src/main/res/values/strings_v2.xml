@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- v2 首頁與主題頁（左程式、右結果）的字串；主題名稱另由 topics.json 產生（strings_topics.xml） -->
+<resources>
+    <string name="sample_nav_back">Back</string>
+    <string name="sample_lamp_real">Real</string>
+    <string name="sample_lamp_sim">Simulated</string>
+    <string name="sample_lamp_na">Not supported</string>
+    <string name="sample_lamp_no_camera">No camera</string>
+    <string name="sample_platform_checking">Kahlali platform: …</string>
+    <string name="sample_platform_connected">Kahlali platform: connected</string>
+    <string name="sample_platform_sim">Kahlali platform: simulated</string>
+    <string name="sample_switch_language">Switch language (中文 / English)</string>
+    <string name="sample_code_expand">Show all</string>
+    <string name="sample_code_collapse">Show less</string>
+    <string name="sample_code_copy">Copy</string>
+    <string name="sample_code_open_ide">Open in IDE</string>
+    <string name="sample_code_range">Lines %1$d–%2$d · read-only · same as the source file</string>
+    <string name="sample_code_copied">Snippet copied</string>
+    <string name="sample_result">Result</string>
+    <string name="sample_help">What this page uses</string>
+    <string name="sample_help_body">API: %1$s\nMin Kahlali SDK: %2$s (\"-\" = standard Android API only)\nFile: %3$s</string>
+    <string name="sample_detect_none">Nothing detected yet</string>
+    <string name="sample_detect_backend_title">Backend in use (inference time: median of the last %1$d frames)</string>
+    <string name="sample_detect_measuring">Measuring backends…</string>
+    <string name="sample_detect_not_here">not on this device</string>
+    <string name="sample_detect_pick_cached">Using %1$s · cached, measured %2$s</string>
+    <string name="sample_detect_pick_measured">Using %1$s · just measured</string>
+    <string name="sample_detect_in_use">In use</string>
+    <string name="sample_detect_no_camera">No camera</string>
+    <string name="sample_detect_use_sim">Use simulation</string>
+    <string name="sample_detect_retry_hint">After plugging in a camera, tap \"Detect again\"</string>
+    <string name="sample_detect_retry">Detect again</string>
+    <string name="sample_detect_remeasure">Measure again</string>
+    <string name="sample_detect_stop_sim">Back to camera</string>
+    <string name="sample_detect_counts">Count per class</string>
+    <string name="sample_detect_src_sim">Simulated view (boxes illustrative)</string>
+    <string name="sample_detect_src_usb">Real · USB camera</string>
+    <string name="sample_detect_src_front">Real · front camera</string>
+    <string name="sample_detect_src_back">Real · camera</string>
+    <string name="sample_home_sub">SDK v%1$d · one API per page, copy the code</string>
+    <string name="sample_home_hint">Tap a row to open the topic (code on the left, result on the right)</string>
+    <string name="sample_detect_threshold">Threshold %1$.2f</string>
+    <string name="sample_detect_threshold_desc">Detection threshold (score needed to draw a box)</string>
+    <string name="sample_detect_summary">%1$s %2$s</string>
+    <string name="sample_detect_live_waiting">measuring over %1$d frames…</string>
+    <string name="sample_detect_infer_chip">Inference %1$s</string>
+    <string name="sample_detect_backend_toggle">Show or hide backend details</string>
+    <string name="sample_move_to_display">Move to other screen</string>
+    <string name="sample_bring_back">Bring back here</string>
+    <string name="sample_move_failed">Could not show on the other screen: %1$s</string>
+    <string name="sample_result_away">The live result is on the other screen\n(%1$s, screen %2$d)</string>
+    <string name="sample_topic_show_code">Show code</string>
+    <string name="sample_full_result">Full-screen result</string>
+    <string name="sample_drag_divider">Drag to resize code and result</string>
+    <string name="sample_kind_standard">Standard Android</string>
+    <string name="sample_kind_extras">Kahlali extras</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- Kahlali app 記號：黃色圓角方塊＋深色 2×2 方格（開機動畫裡 Kahlali 帶著的「你的 app」，cel/branding/ASSETS.md A8）。
+     108dp 畫布，方塊 52dp 置中（圓角在 66dp 安全圓內）；比例：圓角 0.22、邊距 0.20、間距 0.10、格圓角 0.18×格寬。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F3BD58"
+        android:pathData="M39.44,28h29.12a11.44,11.44 0 0 1 11.44,11.44v29.12a11.44,11.44 0 0 1 -11.44,11.44h-29.12a11.44,11.44 0 0 1 -11.44,-11.44v-29.12a11.44,11.44 0 0 1 11.44,-11.44z" />
+    <path android:fillColor="#49371F"
+        android:pathData="M40.74,38.4h8.32a2.34,2.34 0 0 1 2.34,2.34v8.32a2.34,2.34 0 0 1 -2.34,2.34h-8.32a2.34,2.34 0 0 1 -2.34,-2.34v-8.32a2.34,2.34 0 0 1 2.34,-2.34z" />
+    <path android:fillColor="#49371F"
+        android:pathData="M58.94,38.4h8.32a2.34,2.34 0 0 1 2.34,2.34v8.32a2.34,2.34 0 0 1 -2.34,2.34h-8.32a2.34,2.34 0 0 1 -2.34,-2.34v-8.32a2.34,2.34 0 0 1 2.34,-2.34z" />
+    <path android:fillColor="#49371F"
+        android:pathData="M40.74,56.6h8.32a2.34,2.34 0 0 1 2.34,2.34v8.32a2.34,2.34 0 0 1 -2.34,2.34h-8.32a2.34,2.34 0 0 1 -2.34,-2.34v-8.32a2.34,2.34 0 0 1 2.34,-2.34z" />
+    <path android:fillColor="#49371F"
+        android:pathData="M58.94,56.6h8.32a2.34,2.34 0 0 1 2.34,2.34v8.32a2.34,2.34 0 0 1 -2.34,2.34h-8.32a2.34,2.34 0 0 1 -2.34,-2.34v-8.32a2.34,2.34 0 0 1 2.34,-2.34z" />
+</vector>

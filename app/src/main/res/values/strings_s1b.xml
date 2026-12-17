@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- 主題頁：AI 加速器選擇（ai/MeasuredBackendActivity）、app 結束原因（app/ExitReasonsActivity）、診斷頁（diag/EmbedActivity） -->
+<resources>
+    <string name="sample_accel_remeasure">Measure again</string>
+    <string name="sample_accel_use_cache">Use cache</string>
+    <string name="sample_accel_clear_cache">Clear cache</string>
+    <string name="sample_accel_cache_cleared">Cache cleared: the next start measures again</string>
+    <string name="sample_accel_status_measured">Chose %1$s · just measured (took %2$d ms)</string>
+    <string name="sample_accel_status_cached">Chose %1$s · from cache (took %2$d ms)</string>
+    <string name="sample_accel_env">GPU: %1$s · CPU cores: %2$d</string>
+    <string name="sample_accel_col_backend">Backend</string>
+    <string name="sample_accel_col_result">Result</string>
+    <string name="sample_accel_col_median">Median / runs</string>
+    <string name="sample_accel_col_note">Note</string>
+    <string name="sample_accel_state_used">Chosen</string>
+    <string name="sample_accel_state_slower">Slower</string>
+    <string name="sample_accel_state_close">Within 10%</string>
+    <string name="sample_accel_state_failed">Not usable</string>
+    <string name="sample_accel_state_not_tried">Not tried</string>
+    <string name="sample_accel_state_absent">Not present</string>
+    <string name="sample_accel_chosen_detail">In use: %1$s · init %2$.1f ms · first run %3$.1f ms</string>
+
+    <string name="sample_exit_work_title">Work that survives a restart</string>
+    <string name="sample_exit_step">Step %1$d / %2$d</string>
+    <string name="sample_exit_start">Start work</string>
+    <string name="sample_exit_pause">Pause</string>
+    <string name="sample_exit_kill">Kill process</string>
+    <string name="sample_exit_kill_confirm">The app process will be killed right away (like the system killing it). Come back to see the reason and continue.</string>
+    <string name="sample_exit_work_hint">Start the work, then crash or kill the app. When it comes back it continues from the saved step.</string>
+    <string name="sample_exit_resumed">Resumed from step %1$d (saved at %2$s)</string>
+    <string name="sample_exit_saved">Paused at step %1$d (saved at %2$s)</string>
+    <string name="sample_exit_history_title">Why this app ended (latest first)</string>
+    <string name="sample_exit_launch_title">How this start happened</string>
+    <string name="sample_exit_launch_extra">The platform started this app: cel.restart_reason=%1$s, cel.restart_count=%2$d</string>
+    <string name="sample_exit_launch_extra_home">The platform started this app at %3$s: cel.restart_reason=%1$s, cel.restart_count=%2$d (the home screen received that intent; this page was opened from there)</string>
+    <string name="sample_exit_launch_none">The app\'s last start (%1$s) had no cel.restart_reason extra: opened by hand, or not a managed app on this platform (stock Android never adds it)</string>
+    <string name="sample_exit_process_up">When this page opened, the process had been running for %1$d s</string>
+
+    <string name="sample_diag_open_body">The diagnostics page opens as its own screen. Add it to your app\'s settings menu with one line.</string>
+    <string name="sample_diag_open_button">Open diagnostics page</string>
+</resources>

@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// Copyright (C) 2026 Hsin-Hsien Lee
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+plugins { id 'com.android.application' }
+
+def genAssets = layout.buildDirectory.dir('generated/kahlali-assets')
+def genRes = layout.buildDirectory.dir('generated/kahlali-res')
+def EDITION = rootProject.ext.celEdition   // 見根目錄 build.gradle
+
+android {
+    namespace 'com.coreedgelab.cel.sample'
+    compileSdk { version = release(36) }
+    defaultConfig {
+        // applicationId：自己 build 的預設是 com.coreedgelab.cel.sample.dev，跟 Kahlali 映像內建的範例（com.coreedgelab.cel.sample，
+        // 平台簽章、versionCode 較高）並存，不會撞到 INSTALL_FAILED_VERSION_DOWNGRADE／UPDATE_INCOMPATIBLE。
+        // 映像內建版建置時帶 -PcelApplicationId=com.coreedgelab.cel.sample。
+        // namespace（R 類別、Kotlin 套件）不跟著變。
+        applicationId((project.findProperty('celApplicationId') ?: 'com.coreedgelab.cel.sample.dev').toString())
+        minSdk 33
+        targetSdk 36
+        // Gradle property celVersionCode（選填）：映像內建版建置時帶建置流水號，
+        // 讓裝置換映像後桌面會重抓名稱與圖示。自己 build 不用給（＝1）。
+        versionCode((project.findProperty('celVersionCode') ?: '1').toString().toInteger())
+        versionName "1.0.0"
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    sourceSets { main {
+        assets.srcDirs += [genAssets.get().asFile]
+        java.srcDirs += "src/${EDITION}/java"; kotlin.srcDirs += "src/${EDITION}/java"   // 版本專屬的儀表板格子
+        res.srcDirs += "src/${EDITION}/res"                                                 // 版本專屬的 UI 字串
+        res.srcDirs += [genRes.get().asFile]                                                // topics.json 產生的主題字串
+    } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging { jniLibs { useLegacyPackaging = false } }
+}
+
+dependencies {
+    implementation project(':diag')
+    // LiteRT（原 TensorFlow Lite，Apache-2.0）：CPU（XNNPACK）＋NNAPI delegate 在 litert 本體，GPU delegate 另外兩包。
+    implementation 'com.google.ai.edge.litert:litert:1.4.2'
+    implementation 'com.google.ai.edge.litert:litert-gpu:1.4.2'
+    implementation 'com.google.ai.edge.litert:litert-gpu-api:1.4.2'
+
+}
+
+// ── 模型：依 models/models.json 下載到 models/cache/，驗 sha256 後放進 assets/models/ ─────────
+def modelsJson = file('../models/models.json')
+def modelCache = project.hasProperty('modelCacheDir') ? file(project.property('modelCacheDir')) : file('../models/cache')   // -PmodelCacheDir=… 可改快取位置
+def fetchModels = tasks.register('fetchModels') {
+    inputs.file(modelsJson)
+    // 快取裡的模型檔也算輸入：被換掉或改了一個 byte，下一次增量 build 就會重跑、重驗 sha256（不符就重新下載；--offline 時停下來）
+    inputs.files(providers.provider { new JsonSlurper().parse(modelsJson).models.collect { new File(modelCache, it.file) } })
+        .withPropertyName('modelCacheFiles')
+    outputs.dir(genAssets.map { it.dir('models') })
+    doLast {
+        def spec = new JsonSlurper().parse(modelsJson)
+        def outDir = genAssets.get().dir('models').asFile
+        outDir.mkdirs()
+        modelCache.mkdirs()
+        spec.models.each { m ->
+            def cached = new File(modelCache, m.file)
+            def sha = { File f ->
+                def md = MessageDigest.getInstance('SHA-256')
+                f.withInputStream { s -> byte[] b = new byte[65536]; int n; while ((n = s.read(b)) > 0) md.update(b, 0, n) }
+                md.digest().encodeHex().toString()
+            }
+            if (!cached.exists() || sha(cached) != m.sha256) {
+                if (gradle.startParameter.offline) {
+                    // --offline：不下載。快取沒有或 sha256 不符就明確失敗，告訴使用者檔案要放哪、sha256 是多少
+                    throw new GradleException("--offline: model ${m.file} is missing (or its sha256 does not match); it is not downloaded in offline mode.\n" +
+                        "Get ${m.url}\nand save it as ${cached.absolutePath}\nExpected sha256: ${m.sha256}\n(or build once without --offline while online)\n" +
+                        "--offline：找不到模型 ${m.file}（或 sha256 不符），不會下載。請事先取得上面的網址並存到上面的路徑（或先不加 --offline 在有網路時 build 一次）")
+                }
+                logger.lifecycle("Downloading model / 下載模型 ${m.file} ← ${m.url}")
+                def part = new File(modelCache, m.file + '.part')
+                new URL(m.url).withInputStream { i -> part.withOutputStream { o -> o << i } }
+                def got = sha(part)
+                if (got != m.sha256) { part.delete(); throw new GradleException("Model ${m.file} sha256 mismatch / 模型 sha256 不符: ${got} (expected / 預期 ${m.sha256})") }
+                part.renameTo(cached)
+            }
+            project.copy { from cached; into outDir }
+        }
+        project.copy { from modelsJson; into outDir }   // 執行期顯示來源與授權
+    }
+}
+
+// ── 「看程式碼」的片段：從各語言範例原始碼裡 [snippet:名稱] … [/snippet] 之間抽出（唯一來源是範例本身）──
+def snippetSources = (EDITION == 'community' ? [
+    '../snippets/python/main.py',
+    '../snippets/dotnet/CelNet.cs',
+    'src/main/java/com/coreedgelab/cel/sample/NetCard.kt',
+] : []).collect { file(it) }
+def snippetTopics = EDITION == 'community' ? ['net'] : null   // null＝全部
+def extractSnippets = tasks.register('extractSnippets') {
+    inputs.files(snippetSources)
+    inputs.property('edition', EDITION)
+    outputs.dir(genAssets.map { it.dir('snippets') })
+    doLast {
+        def outDir = genAssets.get().dir('snippets').asFile
+        project.delete(outDir)
+        def langOf = [c: 'c', py: 'python', cs: 'dotnet', kt: 'kotlin']
+        snippetSources.each { f ->
+            def lang = langOf[f.name.tokenize('.').last()]
+            String cur = null
+            List<String> buf = []
+            f.eachLine { line ->
+                def mStart = line =~ /\[snippet:([a-z0-9_-]+)\]/
+                if (cur == null && mStart.find()) { cur = mStart.group(1); buf = []; return }
+                if (cur != null && line.contains('[/snippet]')) {
+                    if (snippetTopics != null && !(cur in snippetTopics)) { cur = null; return }
+                    def ind = buf.findAll { it.trim() }.collect { (it =~ /^\s*/)[0].length() }.min() ?: 0
+                    def out = new File(outDir, "${cur}/${lang}.txt")
+                    if (!out.exists()) {                       // 同一語言出現兩次：先列的那個檔優先
+                        out.parentFile.mkdirs()
+                        out.text = "${lang == 'python' ? '#' : '//'} from ${f.name}\n" + buf.collect { it.length() >= ind ? it.substring(ind) : it.trim() }.join('\n') + '\n'
+                    }
+                    cur = null; return
+                }
+                if (cur != null) buf << line
+            }
+            if (cur != null) throw new GradleException("${f}: [snippet:${cur}] 沒有對應的 [/snippet]")
+        }
+    }
+}
+
+// ── 主題清單：topics.json → 首頁資料（assets/topics/）、主題字串（res values／values-zh-rTW）、
+//    已上色的程式片段（assets/code/<主題>_<子主題>.json，從 Activity 原始檔的 [snippet:名稱] 切出）。
+//    SAMPLES.md 也由同一份產生（updateSamplesMd）；兩邊不一致時 build 中止（checkSamplesMd）。
+//    產生器是 gradle/TopicsGen.groovy（純 Groovy，主機端測試 hosttest/TopicsGenTest.groovy 載入同一份）。
+def topicsGen = new GroovyClassLoader(getClass().classLoader).parseClass(rootProject.file('gradle/TopicsGen.groovy'))
+def topicsJson = rootProject.file('topics.json')
+def samplesMd = rootProject.file('SAMPLES.md')
+def readRel = { String f -> def ff = rootProject.file(f); ff.isFile() ? ff.readLines('UTF-8') : null }
+def loadTopics = {
+    def spec = topicsGen.parse(topicsJson.getText('UTF-8'))
+    def errs = topicsGen.validate(spec, readRel)
+    if (errs) throw new GradleException("topics.json 有誤：\n  " + errs.join('\n  '))
+    spec
+}
+def genTopics = tasks.register('genTopics') {
+    inputs.file(topicsJson)
+    inputs.file(rootProject.file('gradle/TopicsGen.groovy'))
+    inputs.files(fileTree('src') { include '**/*.kt' })
+    inputs.property('edition', EDITION)
+    outputs.dir(genAssets.map { it.dir('topics') })
+    outputs.dir(genAssets.map { it.dir('code') })
+    outputs.dir(genRes)
+    doLast {
+        def spec = loadTopics()
+        def a = genAssets.get().asFile
+        project.delete(new File(a, 'topics'), new File(a, 'code'), genRes.get().asFile)
+        // 只在整合版建置才有的主題（edition: full）：社群版顯示成鎖頭列、整合版沿用舊畫面
+        spec.topics.findAll { it.edition == 'full' }.each { it.status = EDITION == 'full' ? 'legacy' : 'locked' }
+        new File(a, 'topics').mkdirs()
+        new File(a, 'topics/topics.json').setText(topicsGen.homeAsset(spec), 'UTF-8')
+        new File(a, 'code').mkdirs()
+        spec.topics.each { t -> (t.subtopics ?: []).each { s ->
+            new File(a, "code/${t.id}_${s.id}.json").setText(topicsGen.codeAsset(s.file, topicsGen.extract(readRel(s.file), s.snippet)), 'UTF-8')
+        } }
+        topicsGen.stringsXml(spec).each { dir, xml ->
+            def f = new File(genRes.get().asFile, "${dir}/strings_topics.xml"); f.parentFile.mkdirs(); f.setText(xml, 'UTF-8')
+        }
+    }
+}
+tasks.register('updateSamplesMd') {
+    doLast { samplesMd.setText(topicsGen.samplesMd(loadTopics()), 'UTF-8'); logger.lifecycle("已更新 ${samplesMd}") }
+}
+def checkSamplesMd = tasks.register('checkSamplesMd') {
+    inputs.file(topicsJson)
+    inputs.file(rootProject.file('gradle/TopicsGen.groovy'))
+    inputs.files(samplesMd)
+    def stamp = layout.buildDirectory.file('tmp/checkSamplesMd.ok')
+    outputs.file(stamp)
+    doLast {
+        def want = topicsGen.samplesMd(loadTopics())
+        if (!samplesMd.isFile() || samplesMd.getText('UTF-8') != want)
+            throw new GradleException("SAMPLES.md 與 topics.json 不一致：跑 ./gradlew :app:updateSamplesMd 後一起提交")
+        stamp.get().asFile.text = 'ok\n'
+    }
+}
+tasks.named('preBuild') { dependsOn fetchModels, extractSnippets, genTopics, checkSamplesMd }

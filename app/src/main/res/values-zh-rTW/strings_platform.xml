@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<resources>
+    <string name="pf_source_real">● 實機：由這台的平台服務回答</string>
+    <string name="pf_source_sim">○ 模擬：%1$s（同一個介面，數值是假的）</string>
+    <string name="pf_denied_title">未授權（本應用程式不在 API 允許清單）</string>
+    <string name="pf_read_failed">讀取失敗：%1$s</string>
+    <string name="pf_unsupported">UNSUPPORTED：這裡沒有這個功能（不是錯誤，原因見 detail）</string>
+    <string name="pf_failed">失敗：原因見 detail</string>
+    <string name="pf_apply_result">寫入結果（ApplyResult）</string>
+
+    <string name="pf_net_links">連線（getStatus）</string>
+    <string name="pf_net_recovery">自癒（getRecoveryStatus）</string>
+    <string name="pf_net_default_route">預設路由：%1$s</string>
+    <string name="pf_net_reboots">重開 %1$d/%2$d</string>
+    <string name="pf_net_status_hint">快照每 5 秒更新一次。要「變了就通知」請看「事件」子主題（registerCallback）。</string>
+    <string name="pf_net_events_callback">回呼</string>
+    <string name="pf_net_events_registered">已註冊：事件會出現在下面</string>
+    <string name="pf_net_events_unregistered">未註冊：不會收到事件</string>
+    <string name="pf_net_events_register">重新註冊</string>
+    <string name="pf_net_events_unregister">取消註冊</string>
+    <string name="pf_net_events_log">事件（新的在上）</string>
+    <string name="pf_net_events_empty">等第一個事件…</string>
+    <string name="pf_net_events_hint">註冊後平台先送一次 onStatus（目前狀態）；之後連線有變化（網路線、Wi-Fi、行動網路）才會再來。onResume 註冊、onPause 取消。</string>
+    <string name="pf_wifi_scan">開始掃描 Wi-Fi</string>
+    <string name="pf_wifi_not_yet">按按鈕呼叫 startWifiScan()</string>
+    <string name="pf_wifi_pending">已接受：結果會走 onWifiScanResults</string>
+    <string name="pf_wifi_host">網路由主機管理（容器版）：請在主機上設定，不在 Android 裡</string>
+    <string name="pf_wifi_results">掃描結果（onWifiScanResults）</string>
+    <string name="pf_wifi_results_wait">還沒有結果</string>
+    <string name="pf_wifi_no_callback">沒有接受，所以不會有結果（見上面的寫入結果）</string>
+    <string name="pf_wifi_none">沒找到網路</string>
+
+    <string name="pf_loc_caps">能力（getCapabilities）</string>
+    <string name="pf_loc_state">狀態（getState）</string>
+    <string name="pf_loc_fused">融合定位</string>
+    <string name="pf_loc_network">網路定位（Wi-Fi／基地台）</string>
+    <string name="pf_loc_source">來源 %1$s</string>
+    <string name="pf_loc_master_ctl">平台可代為切換定位開關</string>
+    <string name="pf_loc_indoor_hidden">這台沒有網路定位：收不到 GNSS 的地方（例如室內）無法定位。依賴它的功能請直接收起來，別讓它靜默失效。</string>
+    <string name="pf_loc_master">定位總開關</string>
+    <string name="pf_loc_sats">使用中／可見衛星</string>
+    <string name="pf_loc_last_fix">最近一次定位</string>
+    <string name="pf_loc_never">從未</string>
+    <string name="pf_loc_ago">%1$d 秒前（%2$s）</string>
+    <string name="pf_loc_no_coords">這支介面不回座標：座標用標準 LocationManager 讀（應用程式自己要有定位權限）。</string>
+    <string name="pf_loc_request_fix">取一次定位</string>
+    <string name="pf_loc_fix_status">requestFix() 結果</string>
+    <string name="pf_loc_fix_not_yet">按按鈕呼叫 requestFix()</string>
+    <string name="pf_loc_fix_pending">PENDING：已送出，結果走 onLocationStateChanged</string>
+    <string name="pf_loc_fix_applied">APPLIED：完成</string>
+    <string name="pf_loc_fix_log">狀態更新（onLocationStateChanged）</string>
+    <string name="pf_loc_fix_line">最近定位 %1$s · 衛星 %2$s</string>
+
+    <string name="pf_ver_step1">平台介面版本（getInterfaceVersion）</string>
+    <string name="pf_ver_step2">能力（getCapabilities）：有的才顯示</string>
+    <string name="pf_ver_step3">寫入類回傳值：UNSUPPORTED＋原因</string>
+    <string name="pf_ver_run">再檢查一次</string>
+    <string name="pf_ver_pair">平台 v%1$d · 本應用程式編譯用 v%2$d</string>
+    <string name="pf_ver_ok">平台不比本應用程式舊：本應用程式認得的方法都可以呼叫。</string>
+    <string name="pf_ver_older">平台實作的是 v%1$d：之後才加的方法不要呼叫（平台沒有）。</string>
+    <string name="pf_ver_eth">乙太網路</string>
+    <string name="pf_ver_cell">行動網路</string>
+    <string name="pf_ver_ap">熱點</string>
+    <string name="pf_ver_tether">網路分享</string>
+    <string name="pf_ver_show">顯示</string>
+    <string name="pf_ver_hide">不顯示</string>
+    <string name="pf_ver_reason">原因碼：%1$s</string>
+    <string name="pf_ver_unsupported_ok">這裡沒有這個功能：把原因顯示出來，不要重試、也不要當成當機。</string>
+</resources>

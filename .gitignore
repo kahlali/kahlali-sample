@@ -1,0 +1,8 @@
+build/
+.gradle/
+.cxx/
+local.properties
+*/libs/*.jar
+*/libs/*.aar
+# 下載的模型（build 時依 models/models.json 下載並驗 sha256）
+models/cache/

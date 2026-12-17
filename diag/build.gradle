@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// Copyright (C) 2026 Hsin-Hsien Lee
+//
+// kahlali-diag：可嵌入的「Kahlali 診斷頁」＋客戶端連線層（綁定 ICelNetwork／ICelLocation）＋模擬層。
+// 客戶 app 掛進自己的設定選單：implementation project(':diag')（或這個模組產出的 AAR），呼叫 CelDiag.open(context)。
+plugins { id 'com.android.library' }
+
+def EDITION = rootProject.ext.celEdition                     // 見根目錄 build.gradle
+def cmakeArgs = ["-DCEL_EDITION=${EDITION}"]
+
+android {
+    namespace 'com.coreedgelab.cel.diag'
+    compileSdk { version = release(36) }
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        minSdk 33
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+        externalNativeBuild { cmake { arguments(*cmakeArgs) } }
+    }
+    externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt' } }
+    // 版本專屬原始碼：src/<edition>/java
+    sourceSets { main { java.srcDirs += "src/${EDITION}/java"; kotlin.srcDirs += "src/${EDITION}/java"; res.srcDirs += "src/${EDITION}/res" } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+apply from: '../gradle/cel-api.gradle'

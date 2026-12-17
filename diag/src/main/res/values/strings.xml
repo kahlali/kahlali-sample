@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- manifest 的 activity label（最近使用畫面會顯示）。畫面字串在 strings_ui.xml。 -->
+<resources>
+    <string name="cel_diag_title">Kahlali Diagnostics</string>
+</resources>

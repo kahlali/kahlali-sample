@@ -1,0 +1,16 @@
+{
+  "_comment": "Kahlali SDK Samples 用到的模型。build 時下載到 models/cache/ 並驗 sha256，不進版控。換模型＝新增一筆、版本號加一，不覆蓋舊檔名。",
+  "models": [
+    {
+      "file": "efficientdet_lite0-v1.tflite",
+      "task": "object-detection",
+      "name": "EfficientDet-Lite0（COCO 2017，uint8 輸入 320x320，含 TFLite_Detection_PostProcess）",
+      "url": "https://huggingface.co/litert-community/efficientdet/resolve/360eea05e7de8f0d0f5602b548b5bbee6f7b65c7/efficientdet_lite0_detection.tflite",
+      "source": "https://huggingface.co/litert-community/efficientdet（TensorFlow Hub tensorflow/efficientdet/lite0/detection/1 的 TFLite 版）",
+      "revision": "360eea05e7de8f0d0f5602b548b5bbee6f7b65c7",
+      "license": "Apache-2.0",
+      "sha256": "33a3b622c7cac0762f96089353cd61495f3e993968d133af7871bfc2d5396704",
+      "bytes": 4561184
+    }
+  ]
+}

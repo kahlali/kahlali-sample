@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- v2 首頁與主題頁（左程式、右結果）的字串；主題名稱另由 topics.json 產生（strings_topics.xml） -->
+<resources>
+    <string name="sample_nav_back">返回</string>
+    <string name="sample_lamp_real">實機</string>
+    <string name="sample_lamp_sim">模擬</string>
+    <string name="sample_lamp_na">不支援</string>
+    <string name="sample_lamp_no_camera">沒有相機</string>
+    <string name="sample_platform_checking">Kahlali 平台：…</string>
+    <string name="sample_platform_connected">Kahlali 平台：已連上</string>
+    <string name="sample_platform_sim">Kahlali 平台：模擬</string>
+    <string name="sample_switch_language">切換語言（中文／English）</string>
+    <string name="sample_code_expand">展開全部</string>
+    <string name="sample_code_collapse">收起</string>
+    <string name="sample_code_copy">複製</string>
+    <string name="sample_code_open_ide">在 IDE 打開</string>
+    <string name="sample_code_range">第 %1$d–%2$d 行 ・ 唯讀 ・ 與原始檔同一份</string>
+    <string name="sample_code_copied">已複製片段</string>
+    <string name="sample_result">結果</string>
+    <string name="sample_help">這頁用了什麼</string>
+    <string name="sample_help_body">API：%1$s\n最低 Kahlali SDK：%2$s（「-」＝只用標準 Android API）\n檔案：%3$s</string>
+    <string name="sample_detect_none">還沒偵測到物件</string>
+    <string name="sample_detect_backend_title">使用的後端（推論時間：最近 %1$d 張畫面的中位數）</string>
+    <string name="sample_detect_measuring">量測後端中…</string>
+    <string name="sample_detect_not_here">這台沒有</string>
+    <string name="sample_detect_pick_cached">選 %1$s ・ 已快取（%2$s 量的）</string>
+    <string name="sample_detect_pick_measured">選 %1$s ・ 剛量測</string>
+    <string name="sample_detect_in_use">使用中</string>
+    <string name="sample_detect_no_camera">沒有相機</string>
+    <string name="sample_detect_use_sim">改用模擬</string>
+    <string name="sample_detect_retry_hint">接上相機後按「重新偵測」</string>
+    <string name="sample_detect_retry">重新偵測</string>
+    <string name="sample_detect_remeasure">重新量一次</string>
+    <string name="sample_detect_stop_sim">改回相機</string>
+    <string name="sample_detect_counts">各類別數量</string>
+    <string name="sample_detect_src_sim">模擬畫面（框為示意）</string>
+    <string name="sample_detect_src_usb">實機 ・ USB 相機</string>
+    <string name="sample_detect_src_front">實機 ・ 前鏡頭</string>
+    <string name="sample_detect_src_back">實機 ・ 相機</string>
+    <string name="sample_home_sub">SDK v%1$d ・ 每頁一個 API，程式碼可直接複製</string>
+    <string name="sample_home_hint">點一列＝打開該主題（左程式、右結果）</string>
+    <string name="sample_detect_threshold">門檻 %1$.2f</string>
+    <string name="sample_detect_threshold_desc">偵測門檻（分數達到才畫框）</string>
+    <string name="sample_detect_summary">%1$s %2$s</string>
+    <string name="sample_detect_live_waiting">量測中，要收 %1$d 張畫面…</string>
+    <string name="sample_detect_infer_chip">推論 %1$s</string>
+    <string name="sample_detect_backend_toggle">展開或收合後端細節</string>
+    <string name="sample_move_to_display">移到另一個螢幕</string>
+    <string name="sample_bring_back">收回這個螢幕</string>
+    <string name="sample_move_failed">無法顯示到另一個螢幕：%1$s</string>
+    <string name="sample_result_away">即時結果在另一個螢幕上\n（%1$s，第 %2$d 個螢幕）</string>
+    <string name="sample_topic_show_code">顯示程式碼</string>
+    <string name="sample_full_result">全螢幕結果</string>
+    <string name="sample_drag_divider">拖曳調整程式與結果的大小</string>
+    <string name="sample_kind_standard">標準 Android</string>
+    <string name="sample_kind_extras">Kahlali 加值</string>
+</resources>
