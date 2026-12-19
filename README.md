@@ -23,7 +23,7 @@ Each topic is described in [the details](docs/details.md#topics-on-the-home-scre
 
 ## What you need
 
-Each item comes with its install command. Run it even if you think the tool is already there. In the Version column, *tested* means the version we used. It is not a minimum. You do not need an AOSP tree, a Kahlali device or a container.
+Each item comes with its install command. If a tool is already installed, you can skip its line. In the Version column, *tested* means the version we used. It is not a minimum. You do not need an AOSP tree, a Kahlali device or a container.
 
 | Software (on your development computer) | How to install | Version |
 |---|---|---|

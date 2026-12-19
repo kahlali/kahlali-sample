@@ -23,7 +23,7 @@
 
 ## 需要準備
 
-每一項都附安裝指令。就算你覺得已經裝了，也照樣執行。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。不需要 AOSP 原始碼樹，不需要 Kahlali 裝置，也不需要容器。
+每一項都附安裝指令。已經裝好的工具，可以跳過那一行。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。不需要 AOSP 原始碼樹，不需要 Kahlali 裝置，也不需要容器。
 
 | 軟體（在你的開發電腦上） | 怎麼裝 | 版本 |
 |---|---|---|
@@ -33,11 +33,18 @@
 | 告訴 Gradle SDK 在哪 | macOS 用 `export ANDROID_HOME=$HOME/Library/Android/sdk`，Linux 用 `export ANDROID_HOME=$HOME/Android/Sdk`（Android Studio 預設的資料夾）；或在 `local.properties` 寫 `sdk.dir=…` | — |
 | adb | 在上面的 Platform-Tools 裡。確認：`adb version` | 實測：37.0.0 |
 
-不用 Android Studio 的話，先裝含有 `sdkmanager` 的[命令列工具](https://developer.android.com/tools/sdkmanager)，再跑下面這行。它會列出 SDK 的授權，請你自己決定要不要接受。
+不用 Android Studio 的話，到 [Android Studio 下載頁](https://developer.android.com/studio#command-line-tools-only)下載你系統的「Command line tools only」，放到 SDK 要放的地方，再裝這些元件：
 
 ```sh
-sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" "platform-tools"
+export ANDROID_HOME=$HOME/Library/Android/sdk    # Linux: $HOME/Android/Sdk
+mkdir -p "$ANDROID_HOME/cmdline-tools"
+unzip commandlinetools-*.zip -d "$ANDROID_HOME/cmdline-tools"
+mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+  "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" "platform-tools"
 ```
+
+執行前，請先讀 [Android SDK 條款](https://developer.android.com/studio/terms)。現行的命令列工具（2026 年 12 月確認，24.0 版）裡，`sdkmanager` 會把工作交給較新的 [Android CLI](https://d.android.com/tools/agents/android-cli)。它會印出條款的連結，然後直接安裝，不會要你按同意，所以不用再跑 `sdkmanager --licenses`。它也會在 `~/.android` 底下多放約 260 MB，而且預設會收集使用資料；怎麼關掉，Android CLI 的頁面有寫。
 
 執行應用程式：Android 13（API 33）以上的裝置，或 Android 模擬器。實體手機要在開發人員選項裡打開 USB 偵錯（[做法](https://developer.android.com/studio/debug/dev-options)）。
 
