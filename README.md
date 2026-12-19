@@ -33,11 +33,18 @@ Each item comes with its install command. Run it even if you think the tool is a
 | Where the SDK is | Gradle has to find the SDK: `export ANDROID_HOME=$HOME/Library/Android/sdk` on macOS or `export ANDROID_HOME=$HOME/Android/Sdk` on Linux (the folders Android Studio uses), or a `local.properties` file with `sdk.dir=…` | — |
 | adb | Part of Platform-Tools, above. Check: `adb version` | Tested: 37.0.0 |
 
-Without Android Studio, get the [command-line tools](https://developer.android.com/tools/sdkmanager), which contain `sdkmanager`, and run the command below. It shows the SDK licenses and asks you to accept them yourself.
+Without Android Studio, download "Command line tools only" for your system from the [Android Studio download page](https://developer.android.com/studio#command-line-tools-only), put them where the SDK will live, and install the pieces:
 
 ```sh
-sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" "platform-tools"
+export ANDROID_HOME=$HOME/Library/Android/sdk    # Linux: $HOME/Android/Sdk
+mkdir -p "$ANDROID_HOME/cmdline-tools"
+unzip commandlinetools-*.zip -d "$ANDROID_HOME/cmdline-tools"
+mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+  "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" "platform-tools"
 ```
+
+Read the [Android SDK terms](https://developer.android.com/studio/terms) before you run it. With the current command-line tools (checked in December 2026, version 24.0), `sdkmanager` hands the work to the newer [Android CLI](https://d.android.com/tools/agents/android-cli). It prints a link to the terms and installs without asking you to accept them, so `sdkmanager --licenses` is no longer needed. It also adds about 260 MB under `~/.android` and collects usage data by default; the Android CLI page explains how to turn that off.
 
 To run the app: a device with Android 13 (API 33) or later, or the Android emulator. On a physical phone, turn on USB debugging in the developer options ([how](https://developer.android.com/studio/debug/dev-options)).
 
