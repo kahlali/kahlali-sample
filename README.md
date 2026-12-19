@@ -29,7 +29,7 @@ Each item comes with its install command. If a tool is already installed, you ca
 |---|---|---|
 | git | Ubuntu: `sudo apt install git`. macOS: `xcode-select --install` | — |
 | JDK | Android Studio comes with one. Without Android Studio: `sudo apt install openjdk-17-jdk` on Ubuntu, `brew install openjdk@17` on macOS | 17 or later. We built with JDK 25 |
-| Android SDK pieces | Android Studio's SDK Manager, or the `sdkmanager` command (below) | Platform 36, NDK 28.2.13676358 (the build asks for this exact version), CMake 3.22.1 (we built with it), build-tools, Platform-Tools. About 3.2 GB installed |
+| Android SDK pieces | Android Studio's SDK Manager, or the `sdkmanager` command (below) | Platform 36, NDK 28.2.13676358 (the build asks for this exact version), CMake 3.22.1 (we built with it), build-tools, Platform-Tools. About 3.4 GB installed |
 | Where the SDK is | Gradle has to find the SDK: `export ANDROID_HOME=$HOME/Library/Android/sdk` on macOS or `export ANDROID_HOME=$HOME/Android/Sdk` on Linux (the folders Android Studio uses), or a `local.properties` file with `sdk.dir=…` | — |
 | adb | Part of Platform-Tools, above. Check: `adb version` | Tested: 37.0.0 |
 
@@ -44,7 +44,7 @@ mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/late
   "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" "platform-tools"
 ```
 
-Read the [Android SDK terms](https://developer.android.com/studio/terms) before you run it. With the current command-line tools (checked in December 2026, version 24.0), `sdkmanager` hands the work to the newer [Android CLI](https://d.android.com/tools/agents/android-cli). It prints a link to the terms and installs without asking you to accept them, so `sdkmanager --licenses` is no longer needed. It also adds about 260 MB under `~/.android` and collects usage data by default; the Android CLI page explains how to turn that off.
+Read the [Android SDK terms](https://developer.android.com/studio/terms) before you run it. With the current command-line tools (checked in December 2026, version 24.0), `sdkmanager` hands the work to the newer [Android CLI](https://d.android.com/tools/agents/android-cli). It prints a link to the terms and installs without asking you to accept them, so `sdkmanager --licenses` is no longer needed. It also adds about 260 MB under `~/.android` and collects usage data by default. To turn that off, put `--no-metrics` in `~/.androidrc` before you run it (we checked this with version 24.0; the Android CLI page has the details): `echo --no-metrics >> ~/.androidrc`
 
 To run the app: a device with Android 13 (API 33) or later, or the Android emulator. On a physical phone, turn on USB debugging in the developer options ([how](https://developer.android.com/studio/debug/dev-options)).
 
